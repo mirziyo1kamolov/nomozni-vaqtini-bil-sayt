@@ -1,0 +1,93 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.1.0",
+  "workflowId": "prayer-reminders",
+  "description": "Sends each enabled prayer reminder once per day at the selected Tashkent time.",
+  "workflowVersion": "v1",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {},
+    "type": "object"
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "checked": {
+        "type": "number"
+      },
+      "failed": {
+        "type": "number"
+      },
+      "sent": {
+        "type": "number"
+      },
+      "skipped": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "checked",
+      "sent",
+      "skipped",
+      "failed"
+    ],
+    "type": "object"
+  },
+  "triggers": [
+    {
+      "id": "prayer-reminders-every-five-minutes",
+      "schedule": {
+        "cadence": {
+          "minutes": {
+            "interval": 5
+          }
+        },
+        "timeZone": "Asia/Tashkent",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "current-time",
+        "now": {
+          "stepId": "current-time",
+          "description": "Records one consistent time for this reminder run so retries use the same schedule."
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Send due prayer reminders",
+        "step": {
+          "stepId": "send-due-reminders",
+          "description": "Sends prayer reminders in each user's chosen language and location.\n- Sends only reminders due within the current five-minute window.\n- Uses each person's selected advance notice, from prayer time to 30 minutes before.\n- Skips blocked or banned users.\n- Delivers each reminder at most once per day, including after a retry.",
+          "executionPolicy": {
+            "maxAttempts": 2,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 1000,
+            "hasCustomShouldRetry": false,
+            "timeoutMs": 600000
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}

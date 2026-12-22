@@ -1,0 +1,94 @@
+{
+  "source": {
+    "type": "code-archive",
+    "name": "o-zbekiston-ob-havo-main.zip",
+    "inspected": true,
+    "sensitive_files_excluded": [".env"]
+  },
+  "capabilities": [
+    {
+      "capability": "Telegram weather bot source and landing page",
+      "source": "src/server, src/lib/bot, src/lib/weather, src/routes/index.tsx",
+      "outcome": "migrate and extend with prayer times",
+      "status": "in_progress",
+      "next_action": "Copy source without secrets, then add and verify prayer features."
+    },
+    {
+      "capability": "Database schema and reference locations",
+      "source": "drizzle/migrations",
+      "outcome": "migrate to Lovable Cloud",
+      "status": "pending",
+      "next_action": "Enable Cloud and apply reviewed migrations plus prayer tables."
+    },
+    {
+      "capability": "Existing Telegram user profiles, reminders and admin records",
+      "source": "No record export supplied",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request sanitized CSV or JSON exports after the preview."
+    },
+    {
+      "capability": "Telegram user identities",
+      "source": "Telegram numeric IDs in profiles and bot_admins",
+      "outcome": "preserve as external Telegram identities",
+      "status": "in_progress",
+      "next_action": "Keep Telegram ID ownership checks; no website password auth is introduced."
+    },
+    {
+      "capability": "Telegram send/receive integration",
+      "source": "TELEGRAM_API_KEY through the Telegram connector gateway",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Link the existing Ob Havo Bot connection and verify safe API calls."
+    },
+    {
+      "capability": "Telegram webhook",
+      "source": "/api/public/telegram/webhook",
+      "outcome": "preserve with signature verification and update deduplication",
+      "status": "pending",
+      "next_action": "Deploy or expose the stable development endpoint, register it, and inspect delivery."
+    },
+    {
+      "capability": "Weather and prayer notification schedules",
+      "source": "/api/public/jobs/notifications and warm-weather",
+      "outcome": "preserve weather schedule and add per-prayer notifications",
+      "status": "pending",
+      "next_action": "Configure authenticated minute schedules and verify due-send deduplication."
+    },
+    {
+      "capability": "Weather sources",
+      "source": "ob-havo-uz.com and ob-havo.com parsers",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Run imported parser and concurrency tests."
+    },
+    {
+      "capability": "Namoz vaqtlari source",
+      "source": "https://namoz-vaqti.uz official ?format=json API",
+      "outcome": "add",
+      "status": "in_progress",
+      "next_action": "Implement validated server-side retrieval, caching, bot display and reminders."
+    },
+    {
+      "capability": "Secrets and administrator configuration",
+      "source": ".env.example and ADMIN_TELEGRAM_IDS call sites",
+      "outcome": "recreate through managed secrets without importing .env",
+      "status": "pending",
+      "next_action": "Link Telegram and configure the owner Telegram ID securely."
+    },
+    {
+      "capability": "Landing hero asset",
+      "source": "src/assets/sky-hero.jpg.asset.json",
+      "outcome": "preserve the CDN pointer, not binary media",
+      "status": "pending",
+      "next_action": "Verify the asset URL renders in the browser."
+    },
+    {
+      "capability": "Cutover and production verification",
+      "source": "Telegram webhook currently belongs to another deployment",
+      "outcome": "verify before any webhook switch",
+      "status": "pending",
+      "next_action": "Check the current webhook, then register this project's stable URL when reachable."
+    }
+  ]
+}
